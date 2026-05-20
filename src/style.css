@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Boldonse&family=Intel+One+Mono:ital,wght@0,300..700;1,300..700&family=Saira:ital,wght@0,100..900;1,100..900&display=swap');
+
+@theme {
+    --font-mono: "Intel One Mono", monospace;
+    --font-saira: "Saira", sans-serif;
+    --font-boldonse: "Boldonse", sans-serif;
+}

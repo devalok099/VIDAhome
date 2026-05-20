@@ -1,0 +1,231 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<style>
+.testimonial-track {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+@media (max-width: 1024px) {
+  .testimonial-track {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .testimonial-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 1rem;
+    padding-bottom: 0.5rem;
+    scrollbar-width: none;
+  }
+  .testimonial-track::-webkit-scrollbar { display: none; }
+  .testimonial-card {
+    min-width: calc(100vw - 4rem);
+    max-width: calc(100vw - 4rem);
+    width: calc(100vw - 4rem);
+    scroll-snap-align: start;
+    flex-shrink: 0;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+  }
+}
+.testimonial-arrows { display: none; }
+@media (max-width: 640px) {
+  .testimonial-arrows { display: flex; }
+}
+#testimonial-dots { display: none; }
+@media (max-width: 640px) {
+  #testimonial-dots { display: flex; }
+}
+.scroll-fade::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 40px;
+  background: linear-gradient(to left, #f9fafb, transparent);
+  pointer-events: none;
+  display: none;
+}
+@media (max-width: 640px) {
+  .scroll-fade { position: relative; overflow: hidden; }
+  .scroll-fade::after { display: block; }
+}
+</style>
+<body>
+
+<section class="bg-gray-50 px-8 py-20">
+  <div class="max-w-6xl mx-auto">
+    <p class="text-xs tracking-widest uppercase text-amber-400 mb-2 text-center">What Clients Say</p>
+    <h2 class="text-3xl font-semibold text-gray-900 text-center mb-2">Happy Homeowners</h2>
+    <p class="text-center text-gray-400 text-sm mb-10">Real people. Real homes. Real stories.</p>
+
+    <div class="testimonial-arrows justify-end gap-2 mb-4">
+      <button onclick="scrollTestimonials(-1)" class="w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:border-amber-300 hover:text-amber-400 transition">
+        <i class="fa-solid fa-chevron-left text-xs"></i>
+      </button>
+      <button onclick="scrollTestimonials(1)" class="w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:border-amber-300 hover:text-amber-400 transition">
+        <i class="fa-solid fa-chevron-right text-xs"></i>
+      </button>
+    </div>
+
+    <div class="scroll-fade">
+      <div class="testimonial-track" id="testimonial-track">
+
+        <div class="testimonial-card bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+          <div class="flex gap-1 text-amber-400 text-xs mb-3">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed mb-5">"Best decision we made. Transparent, professional, and helped us find our dream home in just 2 weeks. Zero stress!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center text-amber-600 font-semibold text-sm flex-shrink-0">RK</div>
+            <div>
+              <p class="text-sm font-semibold text-gray-800">Rahul Kumar</p>
+              <p class="text-xs text-gray-400">Bought 3BHK · Powai</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+          <div class="flex gap-1 text-amber-400 text-xs mb-3">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed mb-5">"No hidden charges, no delays. Got possession on time. Highly recommend to anyone looking in Mumbai."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-semibold text-sm flex-shrink-0">PS</div>
+            <div>
+              <p class="text-sm font-semibold text-gray-800">Priya Sharma</p>
+              <p class="text-xs text-gray-400">Bought 2BHK · Andheri</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+          <div class="flex gap-1 text-amber-400 text-xs mb-3">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed mb-5">"Great support throughout the loan process. Team was always available. Clean and modern flats at honest prices."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600 font-semibold text-sm flex-shrink-0">AM</div>
+            <div>
+              <p class="text-sm font-semibold text-gray-800">Amit Mehta</p>
+              <p class="text-xs text-gray-400">Bought 1BHK · Thane</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+          <div class="flex gap-1 text-amber-400 text-xs mb-3">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed mb-5">"We were first-time buyers and very nervous. The team guided us through every step. Now happily settled in Bandra!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center text-rose-600 font-semibold text-sm flex-shrink-0">SN</div>
+            <div>
+              <p class="text-sm font-semibold text-gray-800">Sneha Nair</p>
+              <p class="text-xs text-gray-400">Bought 2BHK · Bandra</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+          <div class="flex gap-1 text-amber-400 text-xs mb-3">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed mb-5">"Got a 4BHK penthouse at a fair price. The virtual tour saved us so much time. Truly premium experience."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-semibold text-sm flex-shrink-0">VJ</div>
+            <div>
+              <p class="text-sm font-semibold text-gray-800">Vijay Joshi</p>
+              <p class="text-xs text-gray-400">Bought 4BHK · Juhu</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+          <div class="flex gap-1 text-amber-400 text-xs mb-3">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed mb-5">"I was relocating from Delhi. They handled everything remotely. Got the keys mailed to me. Super smooth!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-teal-100 flex items-center justify-center text-teal-600 font-semibold text-sm flex-shrink-0">KR</div>
+            <div>
+              <p class="text-sm font-semibold text-gray-800">Karan Rawat</p>
+              <p class="text-xs text-gray-400">Bought 3BHK · Malad</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="flex justify-center gap-2 mt-6" id="testimonial-dots"></div>
+  </div>
+</section>
+</body>
+.testimonial-track {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    @media (max-width: 1024px) {
+      .testimonial-track { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .testimonial-track {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 1rem;
+        padding-bottom: 0.5rem;
+        scrollbar-width: none;
+      }
+      .testimonial-track::-webkit-scrollbar { display: none; }
+      .testimonial-card {
+        min-width: 280px;
+        scroll-snap-align: start;
+        flex-shrink: 0;
+        word-wrap: break-word;      /* ✅ yeh add karo */
+        overflow-wrap: break-word;  /* ✅ yeh add karo */
+        white-space: normal; 
+      }
+    }
+
+    /* Scroll arrows — only mobile */
+    .testimonial-arrows { display: none; }
+    @media (max-width: 640px) {
+      .testimonial-arrows { display: flex; }
+    }
+
+    /* Dots — only mobile */
+    #testimonial-dots { display: none; }
+    @media (max-width: 640px) {
+      #testimonial-dots { display: flex; }
+    }
+
+    /* Scroll fade — only mobile */
+    .scroll-fade::after {
+      content: '';
+      position: absolute;
+      right: 0; top: 0; bottom: 0;
+      width: 60px;
+      background: linear-gradient(to left, #f9fafb, transparent);
+      pointer-events: none;
+      display: none;
+    }
+    @media (max-width: 640px) {
+      .scroll-fade { position: relative; }
+      .scroll-fade::after { display: block; }
+    } -->
+
